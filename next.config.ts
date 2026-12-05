@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
+/**
+ * Static HTML export → `out/` folder for Netlify drop / GitHub Pages / any static host.
+ * Note: App Router API routes are not available in this mode; analysis runs in the browser.
+ */
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [{ source: "/favorites", destination: "/notebook", permanent: true }];
-  },
+  output: "export",
+  images: { unoptimized: true },
+  trailingSlash: true,
 };
 
 export default nextConfig;

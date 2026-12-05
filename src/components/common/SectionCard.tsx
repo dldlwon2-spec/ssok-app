@@ -1,3 +1,5 @@
+import { PixelStar } from "@/components/common/RetroDecor";
+
 interface SectionCardProps {
   title: string;
   badge?: string;
@@ -7,19 +9,22 @@ interface SectionCardProps {
 
 export function SectionCard({ title, badge, description, children }: SectionCardProps) {
   return (
-    <section className="mt-5 rounded-3xl @md:rounded-[28px] border border-border bg-card p-4 shadow-card @sm:p-5 @md:p-7">
-      <div className="mb-3.5 flex items-center justify-between gap-3">
-        <h2 className="text-xl font-bold">{title}</h2>
+    <section className="ink-card mt-5 p-3 @sm:p-4 @md:p-5">
+      <div className="win-titlebar">
+        <PixelStar className="size-3.5 text-accent" />
+        <h2 className="flex-1 text-sm font-bold @sm:text-base">{title}</h2>
         {badge && (
-          <span className="rounded-full bg-secondary px-3.5 py-1 text-sm font-bold whitespace-nowrap">{badge}</span>
+          <span className="check-pattern border border-white/50 px-2 py-0.5 text-[10px] font-bold text-primary-foreground">
+            {badge}
+          </span>
         )}
       </div>
-      {description && <p className="mb-6 text-muted-foreground">{description}</p>}
+      {description && <p className="mb-4 text-sm text-muted-foreground">{description}</p>}
       {children}
     </section>
   );
 }
 
 export function EmptyNote({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-2xl bg-muted px-4 py-3 text-sm text-muted-foreground">{children}</p>;
+  return <p className="ink-chip px-4 py-3 text-sm text-muted-foreground">{children}</p>;
 }

@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { X } from "lucide-react";
+import { useLocalStore } from "@/hooks/useLocalStore";
 import { REGISTER_LABELS, VOCAB_LEVEL_LABELS } from "@/lib/analysis/labels";
+import { analyzeHref } from "@/lib/learning/levels";
 import { removeWord, type SavedWord } from "@/lib/storage/notebook";
+import { levelStore } from "@/lib/storage/preferences";
 
 const badge = "rounded-full bg-secondary px-2.5 py-0.5 text-xs font-bold text-muted-foreground";
 
 export function WordList({ words }: { words: SavedWord[] }) {
+  const level = useLocalStore(levelStore);
   if (words.length === 0) {
     return (
       <div className="rounded-3xl border border-dashed border-input px-5 py-16 text-center text-muted-foreground">
@@ -29,7 +33,7 @@ export function WordList({ words }: { words: SavedWord[] }) {
           </p>
           <p className={w.meaning ? "" : "text-sm text-muted-foreground"}>{w.meaning || "뜻은 고급자 모드 어휘 분석에서 확인할 수 있어요."}</p>
           <Link
-            href={`/analyze?q=${encodeURIComponent(w.sentence)}`}
+            href={analyzeHref(w.sentence, level)}
             className="mt-1 block truncate text-sm text-muted-foreground underline-offset-2 hover:underline"
           >
             {w.sentence}

@@ -31,13 +31,13 @@ export default function NotebookPage() {
 
   return (
     <section>
-      <PageHeading title="내 노트" description="어려운 문장과 단어를 모아 두고 복습해요." />
+      <PageHeading title="내 노트" description="담아 둔 문장과 단어만 모아 두고, 필요할 때 복습해요." />
 
-      <QuizLauncher className="mb-7 flex w-full items-center gap-4 rounded-[22px] bg-primary px-5 py-4 text-left text-primary-foreground shadow-ink transition hover:opacity-95">
-        <GraduationCap className="size-7 flex-none" />
+      <QuizLauncher className="win-btn-primary mb-7 flex w-full items-center gap-4 border-2 px-5 py-4 text-left transition hover:brightness-105">
+        <GraduationCap className="size-7 flex-none" strokeWidth={2} />
         <span className="flex-1">
           <span className="block font-bold">복습 퀴즈 풀기</span>
-          <span className="block text-sm opacity-75">담아 둔 문장과 단어로 5문제를 만들어 드려요.</span>
+          <span className="block text-sm opacity-90">문장장·단어장으로 5문제를 만들어 드려요.</span>
         </span>
       </QuizLauncher>
 

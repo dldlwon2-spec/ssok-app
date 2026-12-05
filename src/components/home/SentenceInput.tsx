@@ -2,36 +2,50 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { MAX_SENTENCE_LENGTH } from "@/lib/analysis/preprocess";
+import { ArrowRight } from "lucide-react";
+import { PixelCursor, PixelStar } from "@/components/common/RetroDecor";
+import { useLocalStore } from "@/hooks/useLocalStore";
+import { analyzeHref, LEVEL_INFO, maxSentenceLengthFor } from "@/lib/learning/levels";
+import { levelStore } from "@/lib/storage/preferences";
 
 export function SentenceInput() {
   const router = useRouter();
+  const level = useLocalStore(levelStore);
+  const maxLength = maxSentenceLengthFor(level);
   const [value, setValue] = useState("");
-  const canSubmit = value.trim().length > 0;
+
+  const overLimit = value.length > maxLength;
+  const canSubmit = value.trim().length > 0 && !overLimit;
+  // When switching to a stricter mode, keep existing text (no silent trim).
+  // Cap new typing at the mode limit once the text is within range again.
+  const inputMaxLength = overLimit ? value.length : maxLength;
 
   const submit = () => {
     if (!canSubmit) return;
-    router.push(`/analyze?q=${encodeURIComponent(value.trim())}`);
+    router.push(analyzeHref(value.trim(), level));
   };
 
   return (
-    <section className="rounded-3xl @md:rounded-[28px] border border-border bg-card p-4 shadow-card @sm:p-5 @md:p-7">
-      <h2 className="mb-5 flex items-center gap-3 text-xl font-bold">
-        <Sparkles className="size-6 fill-current" />
-        문장을 입력하세요.
-      </h2>
+    <section className="ink-card p-3 @sm:p-4 @md:p-5">
+      <div className="win-titlebar">
+        <PixelStar className="size-3.5 text-accent" />
+        <span className="flex-1 text-sm @sm:text-base">문장을 입력하세요</span>
+        <PixelCursor className="size-3.5 opacity-90" />
+      </div>
+
       <form
         onSubmit={(e) => {
           e.preventDefault();
           submit();
         }}
-        className="relative rounded-[20px] border border-input bg-background transition focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/10"
+        className={`win-inset relative transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 ${
+          overLimit ? "focus-within:outline-destructive" : "focus-within:outline-primary"
+        }`}
       >
         <textarea
           aria-label="분석할 영어 문장"
           value={value}
-          maxLength={MAX_SENTENCE_LENGTH}
+          maxLength={inputMaxLength}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -40,20 +54,31 @@ export function SentenceInput() {
             }
           }}
           placeholder="예) She studies English every morning."
-          className="block min-h-40 w-full resize-none @sm:min-h-48 bg-transparent px-5 pt-5 pb-16 outline-none placeholder:text-muted-foreground"
+          className="block min-h-40 w-full resize-none bg-white px-4 pt-4 pb-16 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/70 @sm:min-h-48 @sm:text-lg"
         />
-        <span className="absolute bottom-5 left-5 text-sm text-muted-foreground">
-          {value.length}/{MAX_SENTENCE_LENGTH}
+        <span
+          className={`absolute bottom-4 left-4 text-xs font-medium @sm:text-sm ${
+            overLimit ? "font-bold text-destructive" : "text-muted-foreground"
+          }`}
+        >
+          {value.length}/{maxLength}
         </span>
         <button
           type="submit"
           aria-label="문장 분석하기"
           disabled={!canSubmit}
-          className="absolute right-5 bottom-5 grid size-15 place-items-center rounded-full bg-primary text-primary-foreground shadow-ink transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-y-0"
+          className="win-btn-primary absolute right-3 bottom-3 grid size-12 place-items-center border-2 disabled:cursor-not-allowed disabled:opacity-40 @sm:size-14"
         >
-          <ArrowRight className="size-5" />
+          <ArrowRight className="size-5" strokeWidth={2.4} />
         </button>
       </form>
+
+      {overLimit && (
+        <p role="alert" className="mt-3 border-2 border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
+          {LEVEL_INFO[level].name}는 최대 {maxLength}자까지예요. 문장을 줄이거나 더 높은 모드로 바꾼 뒤 분석해 주세요.
+          입력한 내용은 그대로 유지됩니다.
+        </p>
+      )}
     </section>
   );
 }

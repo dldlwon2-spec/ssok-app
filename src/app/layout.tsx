@@ -15,25 +15,22 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fbfbfa",
+  themeColor: "#4d7cff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
       <head>
-        {/* next/font has no Korean subset for these fonts, so load the full Google Fonts stylesheet. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Press+Start+2P&display=swap"
         />
       </head>
       <body>
-        {/* Phone-sized app frame. Inner components size themselves with container queries (@sm:, @md:)
-            against this frame, so they look the same on a phone and in a desktop browser. */}
-        <div className="@container relative mx-auto flex min-h-dvh w-full max-w-md flex-col bg-background sm:border-x sm:border-border sm:shadow-[0_0_80px_oklch(15%_0_0/0.10)] md:max-w-lg">
+        <div className="book-page @container relative mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 sm:border-border md:max-w-lg">
           <div className="flex-1 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[calc(6.5rem+env(safe-area-inset-bottom))] @sm:px-5 @md:px-6 @md:pt-6">
             <Header />
             <main className="animate-fade-up">{children}</main>

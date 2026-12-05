@@ -1,7 +1,9 @@
 "use client";
 
 import { PageHeading } from "@/components/history/SavedList";
+import { ExampleSentences } from "@/components/learn/ExampleSentences";
 import { LearnTabs } from "@/components/learn/LearnTabs";
+import { ReviewBanner } from "@/components/learn/ReviewBanner";
 import { StageOverview } from "@/components/learn/StageOverview";
 import { StageSelector } from "@/components/learn/StageSelector";
 import { useLocalStore } from "@/hooks/useLocalStore";
@@ -20,8 +22,10 @@ export default function LearnPage() {
         description="단계별 커리큘럼 문장으로 구조 분석과 해석을 직접 연습해요."
       />
       <LearnTabs active="sentences" />
+      <ReviewBanner />
       <StageSelector level={level} progress={progress} />
       <StageOverview key={level} stage={STAGES[level]} progress={progress} />
+      <ExampleSentences />
     </section>
   );
 }

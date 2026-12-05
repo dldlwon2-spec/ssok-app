@@ -18,7 +18,7 @@ export function LearnTabs({ active }: { active: LearnTab }) {
   const pending = Object.values(useLocalStore(reviewStore)).filter(needsReview).length;
 
   return (
-    <nav aria-label="수준별 학습 메뉴" className="mb-5 grid grid-cols-4 gap-2 rounded-[22px] border border-border bg-card p-2 shadow-soft">
+    <nav aria-label="수준별 학습 메뉴" className="ink-card mb-5 grid grid-cols-4 gap-1.5 p-2">
       {TABS.map(({ id, href, label, Icon }) => {
         const isActive = id === active;
         const isGame = id === "games";
@@ -27,21 +27,23 @@ export function LearnTabs({ active }: { active: LearnTab }) {
             key={id}
             href={href}
             aria-current={isActive ? "page" : undefined}
-            className={`relative flex flex-col items-center gap-1 rounded-2xl min-h-16 px-1 py-2.5 text-xs font-bold @sm:text-sm transition ${
+            className={`relative flex min-h-16 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-bold @sm:text-xs ${
               isActive
-                ? "bg-primary text-primary-foreground shadow-ink"
+                ? "win-btn-primary border-2"
                 : isGame
-                  ? "bg-accent text-foreground hover:-translate-y-px"
-                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  ? "win-btn bg-accent/80 text-foreground"
+                  : "win-btn text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Icon className="size-6" strokeWidth={isActive || isGame ? 2.2 : 1.8} />
+            <Icon className="size-5" strokeWidth={isActive || isGame ? 2.3 : 1.8} />
             {label}
             {isGame && !isActive && (
-              <span className="absolute -top-1.5 right-1 rounded-full bg-destructive px-1.5 py-px text-[10px] leading-4 text-white">GAME</span>
+              <span className="pixel-label absolute -top-1.5 right-0 check-pattern border border-primary px-1 py-px text-primary">
+                GAME
+              </span>
             )}
             {id === "review" && pending > 0 && (
-              <span className="absolute -top-1.5 right-1 min-w-5 rounded-full bg-destructive px-1.5 py-px text-center text-[10px] leading-4 text-white">
+              <span className="absolute -top-1.5 right-0 min-w-5 border-2 border-primary bg-destructive px-1 py-px text-center text-[10px] leading-4 text-white">
                 {pending}
               </span>
             )}

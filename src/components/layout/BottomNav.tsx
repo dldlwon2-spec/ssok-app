@@ -11,16 +11,17 @@ const TABS = [
   { href: "/notebook", label: "내 노트", Icon: Bookmark, match: (p: string) => p.startsWith("/notebook") },
 ];
 
-/** Pinned to the bottom of the app frame (same width as the frame, not the whole window). */
+/** Retro taskbar pinned to the app window frame. */
 export function BottomNav() {
   const pathname = usePathname();
 
   return (
     <nav
       aria-label="하단 메뉴"
-      className="fixed bottom-0 left-1/2 z-20 w-full max-w-md -translate-x-1/2 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:border-x md:max-w-lg"
+      className="fixed bottom-0 left-1/2 z-20 w-full max-w-md -translate-x-1/2 border-t-2 border-primary/50 bg-secondary pb-[env(safe-area-inset-bottom)] sm:border-x-2 sm:border-primary/40 md:max-w-lg"
     >
-      <div className="flex">
+      <div className="check-pattern h-1.5 w-full opacity-90" aria-hidden />
+      <div className="flex gap-1 p-1.5">
         {TABS.map(({ href, label, Icon, match }) => {
           const active = match(pathname);
           return (
@@ -28,11 +29,13 @@ export function BottomNav() {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-bold transition-colors @sm:text-sm ${
-                active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-bold @sm:min-h-16 @sm:text-xs ${
+                active
+                  ? "win-btn-primary border-2 shadow-ink"
+                  : "win-btn text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Icon className="size-6" strokeWidth={active ? 2.4 : 1.8} fill={active && href === "/" ? "currentColor" : "none"} />
+              <Icon className="size-5" strokeWidth={active ? 2.4 : 1.8} fill={active && href === "/" ? "currentColor" : "none"} />
               {label}
             </Link>
           );

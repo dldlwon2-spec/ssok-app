@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, X } from "lucide-react";
 import { useLocalStore } from "@/hooks/useLocalStore";
-import { LEVEL_INFO } from "@/lib/learning/levels";
+import { analyzeHref, LEVEL_INFO } from "@/lib/learning/levels";
 import { buildQuiz, QUIZ_KIND_LABELS, type QuizQuestion } from "@/lib/learning/quiz";
 import { recentStore } from "@/lib/storage/history";
 import { sentenceBook, wordBook } from "@/lib/storage/notebook";
@@ -215,6 +215,7 @@ interface QuizResultProps {
 }
 
 function QuizResult({ questions, results, onRetry, onClose }: QuizResultProps) {
+  const level = useLocalStore(levelStore);
   const score = results.filter(Boolean).length;
   const missed = [
     ...new Set(questions.filter((q, i) => !results[i] && q.sentence).map((q) => q.sentence as string)),
@@ -236,7 +237,7 @@ function QuizResult({ questions, results, onRetry, onClose }: QuizResultProps) {
             {missed.map((sentence) => (
               <li key={sentence}>
                 <Link
-                  href={`/analyze?q=${encodeURIComponent(sentence)}`}
+                  href={analyzeHref(sentence, level)}
                   onClick={onClose}
                   className="block rounded-2xl border border-border px-4 py-3 transition hover:border-input"
                 >

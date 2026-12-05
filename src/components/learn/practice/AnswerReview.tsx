@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GrammarPoints, TipCard } from "@/components/analysis/GrammarPoints";
@@ -8,10 +10,14 @@ import {
 } from "@/components/analysis/sections/AdvancedSections";
 import { PatternTagList } from "@/components/analysis/sections/PatternTagList";
 import { StructureCard } from "@/components/analysis/StructureCard";
+import { useLocalStore } from "@/hooks/useLocalStore";
 import type { LlmAnalysis } from "@/lib/analysis/schema";
+import { analyzeHref } from "@/lib/learning/levels";
+import { levelStore } from "@/lib/storage/preferences";
 
 /** Full model answer, reusing the analysis-page sections. Extras only appear when the exercise has them. */
 export function AnswerReview({ sentence, analysis }: { sentence: string; analysis: LlmAnalysis }) {
+  const level = useLocalStore(levelStore);
   return (
     <div>
       <h2 className="mt-10 mb-1 font-pen text-3xl">정답과 해설</h2>
@@ -24,7 +30,7 @@ export function AnswerReview({ sentence, analysis }: { sentence: string; analysi
       <TipCard tip={analysis.tip} />
 
       <Link
-        href={`/analyze?q=${encodeURIComponent(sentence)}`}
+        href={analyzeHref(sentence, level)}
         className="mt-5 flex items-center justify-between rounded-[22px] border border-border bg-card px-5 py-4 shadow-soft transition hover:-translate-y-px hover:border-input"
       >
         <span>

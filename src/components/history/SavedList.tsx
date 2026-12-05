@@ -15,9 +15,9 @@ interface SavedListProps {
 export function SavedList({ items, emptyTitle, emptyHint, onRemove, getMeta }: SavedListProps) {
   if (items.length === 0) {
     return (
-      <div className="rounded-3xl border border-dashed border-input px-5 py-16 text-center text-muted-foreground">
-        <p className="font-pen text-3xl text-foreground">{emptyTitle}</p>
-        <p>{emptyHint}</p>
+      <div className="ink-card px-5 py-14 text-center text-muted-foreground">
+        <p className="font-pen text-3xl text-primary">{emptyTitle}</p>
+        <p className="mt-2 text-sm">{emptyHint}</p>
       </div>
     );
   }

@@ -1,0 +1,4 @@
+# Static export: publish the `out/` folder (drag-and-drop or Git build).
+[build]
+  command = "npm run build"
+  publish = "out"

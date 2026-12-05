@@ -1,3 +1,5 @@
+import type { LearnerLevel } from "@/lib/learning/levels";
+
 export const PART_ROLES = [
   "subject",
   "verb",
@@ -100,11 +102,13 @@ export interface WritingTip {
 export type AnalysisSource = "ai" | "rule" | "sample";
 
 /** Bump when AnalysisResult gains fields, so cached results are re-analyzed instead of shown half-empty. */
-export const ANALYSIS_VERSION = 2;
+export const ANALYSIS_VERSION = 3;
 
 export interface AnalysisResult {
   id: string;
   version: number;
+  /** Mode used when this analysis was produced — drives cache key + result badge. */
+  level: LearnerLevel;
   sentence: string;
   translation: string;
   pattern: SentencePattern;

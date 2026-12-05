@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DEFAULT_LEVEL, isLearnerLevel } from "@/lib/learning/levels";
 import {
   PART_ROLES,
   REGISTERS,
@@ -60,7 +61,15 @@ export const llmAnalysisSchema = z.object({
 
 export type LlmAnalysis = z.infer<typeof llmAnalysisSchema>;
 
-type LevelKeys = "version" | "chunks" | "patternTags" | "nuance" | "specialStructures" | "vocabulary" | "writingTips";
+type LevelKeys =
+  | "version"
+  | "level"
+  | "chunks"
+  | "patternTags"
+  | "nuance"
+  | "specialStructures"
+  | "vocabulary"
+  | "writingTips";
 
 /** Fills fields added after a result was saved, so older localStorage entries still render. */
 export function withLevelDefaults(
@@ -69,6 +78,7 @@ export function withLevelDefaults(
   return {
     ...result,
     version: result.version ?? 1,
+    level: isLearnerLevel(result.level) ? result.level : DEFAULT_LEVEL,
     chunks: result.chunks ?? [],
     patternTags: result.patternTags ?? [],
     nuance: result.nuance ?? "",

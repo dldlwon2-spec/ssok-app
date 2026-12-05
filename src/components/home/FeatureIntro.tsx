@@ -8,7 +8,7 @@ export function FeatureIntro() {
   return (
     <section className="mt-18 mb-6">
       <p className="font-pen text-2xl text-muted-foreground">문장을 구조로 읽는 순간,</p>
-      <h2 className="mb-7 text-3xl leading-tight @md:text-[34px] font-bold">
+      <h2 className="mb-7 text-3xl leading-tight font-bold tracking-wide @md:text-[34px]">
         영어가
         <br />
         한눈에 <em className="font-pen text-[1.4em] not-italic">쏙.</em>

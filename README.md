@@ -58,7 +58,7 @@ npm install
 
 ```env
 GEMINI_API_KEY=발급받은_키
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 키가 없어도 앱은 동작하며, 예시·커리큘럼 문장은 미리 준비된 분석이 표시됩니다.
@@ -75,6 +75,18 @@ npm run dev
 | `npm run build` | 프로덕션 빌드 |
 | `npm start` | 빌드한 앱 실행 |
 | `npm run typecheck` | 타입 검사 |
+
+## 웹 배포 (정적 HTML · `out/` 폴더)
+
+`npm run build` 하면 업로드용 정적 파일이 **`out/`** 폴더에 생성됩니다.
+
+1. `npm install` → `npm run build`
+2. **`out` 폴더 전체**를 Netlify Drop / GitHub Pages / 아무 정적 호스팅에 업로드
+3. (선택) AI 분석을 쓰려면 빌드 전에 `.env.local`에  
+   `NEXT_PUBLIC_GEMINI_API_KEY=...` 를 넣고 다시 빌드  
+   ※ 정적 배포에서는 키가 브라우저 번들에 포함됩니다.
+
+키가 없어도 예시·규칙 기반 분석으로 앱은 동작합니다.
 
 ## 폴더 구조
 
