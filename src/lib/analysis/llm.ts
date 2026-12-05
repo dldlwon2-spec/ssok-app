@@ -82,13 +82,13 @@ function createGeminiProvider(apiKey: string, model: string): LlmProvider {
 
 /**
  * Returns null when no AI key is configured, so callers can fall back to rule-based analysis.
- * Static `out/` builds only see NEXT_PUBLIC_* vars in the browser — prefer that for HTML hosting.
- * (Exposing the key in the client bundle is a tradeoff of static hosting.)
+ * Netlify/Vercel: set server secret `GEMINI_API_KEY` (used by `/api/analyze`).
+ * Static `out/` only: optional `NEXT_PUBLIC_GEMINI_API_KEY` (visible in the browser bundle).
  */
 export function getLlmProvider(): LlmProvider | null {
-  const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY;
   if (!apiKey) return null;
   const model =
-    process.env.NEXT_PUBLIC_GEMINI_MODEL || process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+    process.env.GEMINI_MODEL || process.env.NEXT_PUBLIC_GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
   return createGeminiProvider(apiKey, model);
 }

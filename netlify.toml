@@ -1,4 +1,15 @@
-# Static export: publish the `out/` folder (drag-and-drop or Git build).
+# Netlify Next.js runtime — needed so `GEMINI_API_KEY` works in `/api/analyze`.
+# Connect the GitHub repo and deploy with this config (do not publish static `out/` only).
+
 [build]
   command = "npm run build"
-  publish = "out"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# GEMINI_API_KEY must be set in Netlify UI → Site settings → Environment variables
+# (Production + Deploy previews). Rebuild after adding the key.

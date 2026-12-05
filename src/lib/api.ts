@@ -20,21 +20,16 @@ export class AnalysisRequestError extends Error {
   }
 }
 
-/**
- * Runs sentence analysis in the browser (required for static `out/` export).
- * Uses built-in samples / Gemini (if a public or bundled key exists) / rule-based fallback.
- */
-export async function requestAnalysis(
+async function analyzeOnClient(
   sentence: string,
-  signal?: AbortSignal,
-  level: LearnerLevel = DEFAULT_LEVEL,
+  signal: AbortSignal | undefined,
+  level: LearnerLevel,
 ): Promise<AnalysisResult> {
   if (signal?.aborted) {
     const err = new Error("Aborted");
     err.name = "AbortError";
     throw err;
   }
-
   try {
     const result = await analyzeSentence(sentence, level);
     if (signal?.aborted) {
@@ -52,11 +47,53 @@ export async function requestAnalysis(
       });
     }
     const { status, payload } = toAnalyzeErrorPayload(error);
-    console.error("[requestAnalysis] analyze failed", { level, sentenceLength: sentence.length, payload, error });
     throw new AnalysisRequestError(payload.error, status, {
       code: payload.code,
       hint: payload.hint,
       detail: payload.detail,
     });
+  }
+}
+
+/**
+ * Prefer Netlify/Vercel `/api/analyze` so `GEMINI_API_KEY` stays server-side.
+ * Falls back to in-browser analysis only if the API is unavailable (e.g. static `out/` host).
+ */
+export async function requestAnalysis(
+  sentence: string,
+  signal?: AbortSignal,
+  level: LearnerLevel = DEFAULT_LEVEL,
+): Promise<AnalysisResult> {
+  try {
+    const res = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sentence, level }),
+      signal,
+    });
+
+    // Static hosts often return 404 HTML for missing API routes — fall back to client analyze.
+    const contentType = res.headers.get("content-type") ?? "";
+    if (res.status === 404 || !contentType.includes("application/json")) {
+      console.warn("[requestAnalysis] API unavailable — using client analysis", { status: res.status });
+      return analyzeOnClient(sentence, signal, level);
+    }
+
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new AnalysisRequestError(data?.error ?? "분석에 실패했어요.", res.status, {
+        code: data?.code,
+        hint: data?.hint,
+        detail: data?.detail,
+      });
+    }
+    return data as AnalysisResult;
+  } catch (error) {
+    if (error instanceof AnalysisRequestError) throw error;
+    if (error instanceof Error && error.name === "AbortError") throw error;
+
+    // Network / static hosting: try client-side path (rule/sample, or NEXT_PUBLIC key if set).
+    console.warn("[requestAnalysis] fetch failed — using client analysis", error);
+    return analyzeOnClient(sentence, signal, level);
   }
 }

@@ -76,17 +76,25 @@ npm run dev
 | `npm start` | 빌드한 앱 실행 |
 | `npm run typecheck` | 타입 검사 |
 
-## 웹 배포 (정적 HTML · `out/` 폴더)
+## 웹 배포 (Netlify / Vercel · 권장)
 
-`npm run build` 하면 업로드용 정적 파일이 **`out/`** 폴더에 생성됩니다.
+AI 분석은 서버 API(`/api/analyze`)에서 `GEMINI_API_KEY`를 읽습니다.  
+Netlify에는 **GitHub 저장소를 연결**하고 Next.js 플러그인으로 배포하세요. (`out/`만 올리면 키가 적용되지 않습니다.)
 
-1. `npm install` → `npm run build`
-2. **`out` 폴더 전체**를 Netlify Drop / GitHub Pages / 아무 정적 호스팅에 업로드
-3. (선택) AI 분석을 쓰려면 빌드 전에 `.env.local`에  
-   `NEXT_PUBLIC_GEMINI_API_KEY=...` 를 넣고 다시 빌드  
-   ※ 정적 배포에서는 키가 브라우저 번들에 포함됩니다.
+### Netlify
+1. Site를 GitHub `ssok-app` 저장소에 연결
+2. `netlify.toml` 그대로 사용 (`@netlify/plugin-nextjs`)
+3. Site settings → Environment variables  
+   - `GEMINI_API_KEY` = (발급 키)  
+   - (선택) `GEMINI_MODEL` = `gemini-3.5-flash-lite`
+4. **Redeploy** (환경변수 추가 후 반드시 다시 배포)
+5. 배포 URL에서 문장 분석 확인
 
-키가 없어도 예시·규칙 기반 분석으로 앱은 동작합니다.
+### 로컬 정적 `out/` (선택)
+```bash
+STATIC_EXPORT=1 npm run build
+```
+생성된 `out/`을 정적 호스팅에 올릴 수 있지만, 이때 AI 키는 `NEXT_PUBLIC_GEMINI_API_KEY`가 필요합니다.
 
 ## 폴더 구조
 
