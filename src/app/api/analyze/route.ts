@@ -14,8 +14,8 @@ export async function POST(request: Request) {
     console.info("[analyze] request", {
       sentenceLength: sentence.length,
       level,
-      hasKey: Boolean(process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY),
-      model: process.env.GEMINI_MODEL || process.env.NEXT_PUBLIC_GEMINI_MODEL || "(default)",
+      hasKey: Boolean(process.env.GEMINI_API_KEY),
+      model: process.env.GEMINI_MODEL || "(default)",
       preview: sentence.slice(0, 80),
     });
   }
